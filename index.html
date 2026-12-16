@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valérie's Workshop, chaises et meubles en bois restaurés</title>
+<meta name="description" content="Chaises et meubles anciens en bois massif, chinés et restaurés à la main par Valérie.">
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')</script>
+<style>
+@font-face{font-family:"Playwrite FR Moderne";src:url(fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --fond:#D9C9AC;
+  --encre:#2B2721;
+  --doux:#5F5649;
+  --trait:#B9A684;
+  --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
+  --texte:"Work Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:1.05rem;line-height:1.65;text-align:center}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+.wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
+
+/* En-tête */
+header{position:absolute;top:0;left:0;right:0;z-index:2;padding:3.5rem 0 1rem}
+.logo{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2.6rem,8vw,5.4rem);line-height:1.5;text-decoration:none;display:inline-block}
+/* Halo clair derrière les textes posés sur la photo, pour qu'ils ressortent */
+header,.accueil p{text-shadow:0 0 14px rgba(217,201,172,.95),0 0 3px rgba(217,201,172,.9)}
+.sous-titre{color:var(--encre);font-weight:500;font-size:clamp(1.05rem,1.8vw,1.25rem);margin-top:.2rem}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:1.8rem}
+nav a{position:relative;text-decoration:none;font-weight:600;font-size:1.08rem}
+/* Soulignement ondulé « fait main » qui se dessine au survol */
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0.5 10 3 T20 3' fill='none' stroke='%232B2721' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/20px 6px;
+  clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
+nav a:hover::after,nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
+
+/* Accueil */
+/* Photo plein écran avec voile transparent, texte d'intro par-dessus */
+.accueil{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18rem 0 6rem;overflow:hidden}
+.accueil .wrap{position:relative;z-index:1}
+.hero{position:absolute;inset:0;overflow:hidden}
+.hero img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;object-position:center;will-change:transform}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(217,201,172,.82) 0%,rgba(217,201,172,.5) 45%,rgba(217,201,172,.68) 80%,var(--fond) 100%)}
+.accueil p{max-width:34ch;margin:0 auto;font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.5;font-weight:600}
+.accueil .btn{border-width:2px;font-weight:600;background-color:rgba(217,201,172,.6)}
+/* Petite flèche qui invite à descendre */
+.descendre{position:absolute;bottom:1.8rem;left:50%;z-index:1;width:28px;height:28px;margin-left:-14px;color:var(--encre)}
+.descendre svg{width:100%;height:100%;animation:rebond 2.2s 3s ease-in-out infinite}
+@keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+/* Bouton qui se remplit de gauche à droite */
+.btn{display:inline-block;margin-top:1.6rem;padding:.85rem 1.8rem;border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:500;
+  background:linear-gradient(var(--encre),var(--encre)) no-repeat left center/0% 100%;
+  transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .35s ease}
+.btn:hover,.btn:focus-visible{background-size:100% 100%;color:var(--fond)}
+
+/* Titres */
+section{padding:4.5rem 0}
+h2{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.6}
+.chapeau{max-width:52ch;margin:.6rem auto 0;color:var(--doux)}
+.separateur{width:60px;height:1.5px;background:var(--trait);margin:0 auto}
+
+/* Créations */
+.filtres{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.filtres button{font:500 .95rem var(--texte);padding:.5rem 1.15rem;border:1.5px solid var(--encre);border-radius:999px;background:transparent;color:var(--encre);cursor:pointer;transition:background-color .3s ease,color .3s ease}
+.filtres button:hover{background:rgba(43,39,33,.08)}
+.filtres button[aria-pressed="true"]{background:var(--encre);color:var(--fond)}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2rem;margin-top:3rem;transition:opacity .22s ease}
+.grille.sortie{opacity:0}
+.piece{display:flex;flex-direction:column;align-items:center}
+.photo{width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#E6DAC4;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+/* Survol des créations : la photo se soulève, pivote un peu et suit la souris,
+   comme une vraie photo qu'on attrape */
+.photo{cursor:grab;transform:perspective(800px) translateY(var(--ty,0px)) rotate(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
+.photo.suivi{transition:transform .15s ease-out,box-shadow .45s ease}
+.piece:hover .photo{--ty:-6px;box-shadow:0 18px 34px -14px rgba(43,39,33,.55)}
+.anim .piece:nth-child(odd):hover .photo{--rz:-2deg}
+.anim .piece:nth-child(even):hover .photo{--rz:2deg}
+.piece .photo:active{cursor:grabbing;--sc:.97;box-shadow:0 8px 18px -10px rgba(43,39,33,.55)}
+.piece:hover .photo img{transform:scale(1.06)}
+.photo svg{width:55%;height:55%}
+.piece h3{font-weight:600;font-size:1.1rem;margin-top:1rem}
+.detail{font-size:.92rem;color:var(--doux)}
+.prix{font-weight:500;margin-top:.3rem}
+.vendue .photo img{opacity:.6}
+.vendue .prix{color:var(--doux)}
+.vide{grid-column:1/-1;color:var(--doux)}
+
+/* Étapes */
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem;counter-reset:n}
+.etapes li{counter-increment:n}
+.etapes li::before{content:counter(n);display:block;font-family:var(--manuscrite);font-size:1.8rem;line-height:1.6}
+.etapes h3{font-weight:600;font-size:1.05rem}
+.etapes p{font-size:.95rem;color:var(--doux);margin-top:.3rem}
+
+/* Carrousel des photos d'atelier */
+.carrousel{position:relative;margin-top:3.5rem}
+.car-piste{display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.6rem .3rem 1.2rem;scrollbar-width:none;cursor:grab;user-select:none}
+.car-piste::-webkit-scrollbar{display:none}
+.car-piste.glisse{scroll-snap-type:none;cursor:grabbing}
+.car-piste:focus-visible{outline:2px solid var(--encre);outline-offset:6px}
+.car-diapo{flex:0 0 calc((100% - 3rem) / 3);scroll-snap-align:start;margin:0}
+.car-diapo img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:4px;box-shadow:0 12px 26px -16px rgba(43,39,33,.55);pointer-events:none;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.car-diapo:hover img{transform:translateY(-4px) rotate(-1deg)}
+.car-diapo:nth-child(even):hover img{transform:translateY(-4px) rotate(1deg)}
+.car-diapo figcaption{font-size:.93rem;color:var(--doux);margin-top:.8rem;padding-inline:.5rem}
+.car-btn{position:absolute;top:calc(50% - 2.5rem);z-index:1;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--encre);background:var(--fond);color:var(--encre);cursor:pointer;display:grid;place-items:center;transition:background-color .3s,color .3s,opacity .3s}
+.car-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.car-btn:hover{background:var(--encre);color:var(--fond)}
+.car-btn:disabled{opacity:.25;cursor:default;background:var(--fond);color:var(--encre)}
+.car-btn.prec{left:-23px}
+.car-btn.suiv{right:-23px}
+.car-points{display:flex;justify-content:center;gap:.6rem;margin-top:.4rem}
+.car-points button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--encre);background:transparent;cursor:pointer;transition:background-color .3s,transform .3s}
+.car-points button[aria-current="true"]{background:var(--encre);transform:scale(1.2)}
+@media (max-width:860px){.car-diapo{flex-basis:calc((100% - 1.5rem) / 2)}}
+@media (max-width:540px){.car-diapo{flex-basis:80%}.car-btn.prec{left:-10px}.car-btn.suiv{right:-10px}}
+
+/* À propos */
+.portrait{width:min(380px,100%);aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%;margin:2.2rem auto 0}
+.apropos p{max-width:56ch;margin:1.2rem auto 0}
+.signature{font-family:var(--manuscrite);font-size:1.6rem;line-height:1.6}
+
+/* Contact */
+.coord{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem 3rem;margin-top:2rem}
+.coord small{display:block;color:var(--doux);font-size:.85rem}
+.coord a{text-decoration:none;border-bottom:1.5px solid var(--trait)}
+.coord a:hover{border-color:var(--encre)}
+
+/* ===== Petits outils de tapissier en décoration ===== */
+section{position:relative}
+.deco{position:absolute;top:1.4rem;width:44px;height:44px;color:#8A7C66;opacity:.8;pointer-events:none}
+.deco svg{width:100%;height:100%;transform:rotate(var(--r,0deg));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.anim .deco svg{animation:balancer 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes balancer{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 6deg)) translateY(-3px)}}
+@media (max-width:540px){.deco{width:32px;height:32px;top:1rem}}
+
+footer{padding:2.5rem 0 3rem;font-size:.88rem;color:var(--doux)}
+footer a{margin-left:1rem}
+
+/* ===== Texture de papier sur le fond ===== */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* ===== Animations ===== */
+@keyframes ecrire{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
+@keyframes monter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* Le logo s'écrit à la main, puis le reste de l'en-tête apparaît */
+.logo{animation:ecrire 1.8s cubic-bezier(.45,.1,.35,1) both}
+.sous-titre{animation:monter .8s 1.1s both}
+nav{animation:monter .8s 1.3s both}
+@keyframes fondu{from{opacity:0}to{opacity:1}}
+.hero{animation:fondu 1.4s ease both}
+.accueil p{animation:monter .9s 1.6s both}
+.accueil .btn{animation:monter .9s 1.85s both}
+.descendre{animation:fondu 1s 2.4s both}
+
+/* Apparition au défilement (activée seulement si le JavaScript fonctionne) */
+.anim .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0) * 150ms)}
+.anim .reveal.visible{opacity:1;transform:none}
+
+/* Les séparateurs se tracent comme un trait de crayon */
+.anim .separateur{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.anim .separateur.visible{transform:scaleX(1)}
+
+/* Les créations arrivent l'une après l'autre */
+.anim .piece{opacity:0}
+.anim .grille.visible .piece{animation:monter .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 80ms)}
+
+/* Respect du réglage « réduire les animations » */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+@media (max-width:860px){
+  .grille{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:540px){
+  .grille{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr}
+  section{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+
+<!-- Dessins des outils de tapissier (utilisés en décoration) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="o-marteau" viewBox="0 0 48 48"><path d="M7 8.5h30l3 3-3 3H7l-1.5-3z"/><path d="M22 14.5h4v26a2 2 0 0 1-4 0z"/><path d="M22 34h4"/></symbol>
+  <symbol id="o-ciseaux" viewBox="0 0 48 48"><circle cx="15" cy="38" r="5"/><circle cx="33" cy="38" r="5"/><path d="M18 34 33 5M30 34 15 5"/><circle cx="24" cy="21" r="1.2"/></symbol>
+  <symbol id="o-aiguille" viewBox="0 0 48 48"><path d="M8 36C8 20 20 9 36 10"/><ellipse cx="38" cy="10" rx="2.4" ry="1.2"/><path d="M39 11c3 8-7 13-3 21s6 9 1 12" stroke-dasharray="2 2.6"/></symbol>
+  <symbol id="o-bobine" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="4" rx="1.5"/><rect x="12" y="38" width="24" height="4" rx="1.5"/><path d="M16 10v28M32 10v28M16 15h16M16 20h16M16 25h16M16 30h16M16 35h16"/><path d="M32 22c6 2 9 9 4 14" stroke-dasharray="2 2.6"/></symbol>
+  <symbol id="o-metre" viewBox="0 0 48 48"><rect x="5" y="13" width="25" height="25" rx="7"/><circle cx="17.5" cy="25.5" r="4.5"/><path d="M30 33h14v5H30M34 33v2.5M38 33v2.5M42 33v2.5"/></symbol>
+  <symbol id="o-clous" viewBox="0 0 48 48"><path d="M8 22a7 7 0 0 1 14 0zM15 22v16"/><path d="M27 28a5.5 5.5 0 0 1 11 0zM32.5 28v12"/><path d="M34 12a4 4 0 0 1 8 0zM38 12v9"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Valérie's Workshop</a>
+    <p class="sous-titre">Chaises et meubles en bois, restaurés à la main</p>
+    <nav aria-label="Menu principal">
+      <a href="#creations">Créations</a>
+      <a href="#restauration">Restauration</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="accueil">
+  <div class="hero"><img src="https://images.unsplash.com/photo-1763337925283-9ed80c77bb6e?w=2000&q=80&auto=format&fit=crop" alt="Chaises anciennes en bois dans l'atelier" onerror="this.parentNode.style.display='none'"></div>
+  <div class="wrap">
+    <p>Des meubles anciens chinés puis restaurés avec patience, pour qu'ils servent encore longtemps.</p>
+    <a class="btn" href="#creations">Voir les créations</a>
+  </div>
+  <a class="descendre" href="#creations" aria-label="Descendre vers les créations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</div>
+
+<div class="separateur"></div>
+
+<section id="creations">
+  <span class="deco" style="left:8%;--r:-30deg"><svg><use href="#o-marteau"/></svg></span>
+  <span class="deco" style="right:9%;top:2.6rem;--r:12deg;--d:-2s"><svg><use href="#o-bobine"/></svg></span>
+  <div class="wrap">
+    <h2>Les créations</h2>
+    <p class="chapeau">Chaque pièce est unique. Les pièces vendues restent affichées pour montrer le travail réalisé.</p>
+    <div class="filtres" role="group" aria-label="Filtrer les créations">
+      <button data-f="tout" aria-pressed="true">Tout</button>
+      <button data-f="chaise" aria-pressed="false">Chaises</button>
+      <button data-f="fauteuil" aria-pressed="false">Fauteuils</button>
+      <button data-f="dispo" aria-pressed="false">Disponibles</button>
+    </div>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section id="restauration">
+  <span class="deco" style="left:10%;top:2.4rem;--r:-8deg;--d:-4s"><svg><use href="#o-clous"/></svg></span>
+  <span class="deco" style="right:8%;--r:25deg;--d:-1s"><svg><use href="#o-ciseaux"/></svg></span>
+  <div class="wrap">
+    <h2>La restauration</h2>
+    <p class="chapeau">Chaque meuble passe par les mêmes étapes avant de rejoindre une nouvelle maison.</p>
+    <ol class="etapes">
+      <li><h3>Choisir</h3><p>Seuls les meubles en bois massif et bien assemblés entrent à l'atelier.</p></li>
+      <li><h3>Décaper</h3><p>Les vieux vernis sont retirés à la main pour retrouver le bois d'origine.</p></li>
+      <li><h3>Réparer</h3><p>Assemblages recollés, pieds consolidés, pièces manquantes retaillées.</p></li>
+      <li><h3>Finir</h3><p>Huile, cire d'abeille ou peinture naturelle selon le bois.</p></li>
+    </ol>
+    <div class="carrousel" role="region" aria-roledescription="carrousel" aria-label="Photos de l'atelier">
+      <button class="car-btn prec" aria-label="Photos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="car-piste" id="piste" tabindex="0" aria-label="Faites défiler les photos avec les flèches du clavier"></div>
+      <button class="car-btn suiv" aria-label="Photos suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <div class="car-points" id="points"></div>
+    </div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section class="apropos" id="apropos">
+  <span class="deco" style="left:9%;--r:10deg;--d:-3s"><svg><use href="#o-aiguille"/></svg></span>
+  <span class="deco" style="right:10%;top:2.4rem;--r:-10deg;--d:-5s"><svg><use href="#o-metre"/></svg></span>
+  <div class="wrap">
+    <h2>À propos</h2>
+    <img class="portrait" src="https://images.unsplash.com/photo-1497219055242-93359eeed651?w=800&q=80&auto=format&fit=crop" alt="Travail du bois au ciseau" loading="lazy" onerror="this.style.display='none'">
+    <p>Je m'appelle Valérie. Tout a commencé avec une chaise paillée que personne ne voulait sur un vide‑grenier. Aujourd'hui je restaure surtout des chaises et des meubles en bois massif.</p>
+    <p>J'aime garder les traces du temps qui racontent l'histoire d'un meuble, tout en le rendant solide pour les années à venir.</p>
+    <p class="signature">Valérie</p>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section id="contact">
+  <span class="deco" style="left:10%;top:2.2rem;--r:-20deg;--d:-6s"><svg><use href="#o-ciseaux"/></svg></span>
+  <span class="deco" style="right:9%;--r:35deg;--d:-2.5s"><svg><use href="#o-marteau"/></svg></span>
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="chapeau">Une pièce vous plaît ou vous avez un meuble à restaurer ? Écrivez‑moi, je vous réponds avec plaisir.</p>
+    <ul class="coord" id="coord"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="annee"></span> Valérie's Workshop <a href="mentions-legales.html">Mentions légales</a>
+</footer>
+
+<script>
+/* ==========================================================
+   À MODIFIER  ·  coordonnées et liste des créations
+   Pour une photo à vous, mettez le fichier dans "images"
+   et écrivez par exemple  image: "images/chaise-1.jpg"
+   ========================================================== */
+const CONTACT = {
+  email: "contact@votre-domaine.fr",
+  telephone: "06 00 00 00 00",
+  instagram: "valeries.workshop",
+  lieu: "Visite sur rendez‑vous"
+};
+
+/* categorie : "chaise" ou "fauteuil"
+   prix : laissez "" pour afficher « Prix sur demande »
+   cadrage : partie de la photo gardée dans le carré ("50% 50%" = centre, "50% 85%" = plus bas) */
+const CREATIONS = [
+  { titre:"Chaise velours bleu", categorie:"chaise", detail:"Bois peint en blanc, assise en velours bleu roi", prix:"", vendu:false, image:"images/creations/chaise-velours-bleu.jpg", cadrage:"50% 85%" },
+  { titre:"Fauteuil cérusé", categorie:"fauteuil", detail:"Dossier en velours beige, assise en tissu à motifs", prix:"", vendu:false, image:"images/creations/fauteuil-velours-beige.jpg", cadrage:"50% 80%" },
+  { titre:"Fauteuil à losanges", categorie:"fauteuil", detail:"Tissu à losanges noir et blanc, finition clous", prix:"", vendu:false, image:"images/creations/fauteuil-losanges.jpg", cadrage:"50% 60%" },
+  { titre:"Chaise velours vert", categorie:"chaise", detail:"Bois clair, assise et dossier en velours vert", prix:"", vendu:false, image:"images/creations/chaise-velours-vert.jpg", cadrage:"50% 85%" },
+  { titre:"Fauteuil cabriolet", categorie:"fauteuil", detail:"Assise en tissu noir et blanc à motifs", prix:"", vendu:false, image:"images/creations/fauteuil-cabriolet.jpg", cadrage:"50% 70%" },
+  { titre:"Fauteuil fleuri", categorie:"fauteuil", detail:"Bois clair, tissu à fleurs pastel", prix:"", vendu:false, image:"images/creations/fauteuil-fleuri.jpg", cadrage:"50% 40%" },
+  { titre:"Tabouret garni", categorie:"tabouret", detail:"Garniture traditionnelle en toile de jute, piquée à la main", prix:"", vendu:false, image:"images/creations/tabouret-garni.jpg", cadrage:"50% 50%" }
+];
+
+/* Photos du carrousel « La restauration » (dans l'ordre d'affichage) */
+const ATELIER = [
+  { image:"images/carrousel/01-arrivee.jpg", legende:"Un fauteuil à son arrivée à l'atelier" },
+  { image:"images/carrousel/02-carcasse.jpg", legende:"La carcasse mise à nu, premières sangles" },
+  { image:"images/carrousel/03-sanglage.jpg", legende:"Le sanglage croisé de l'assise" },
+  { image:"images/carrousel/04-crin.jpg", legende:"La garniture en crin végétal" },
+  { image:"images/carrousel/05-toile-epinglee.jpg", legende:"La toile épinglée avant la couture" },
+  { image:"images/carrousel/06-garniture-jute.jpg", legende:"Une assise garnie de toile de jute" },
+  { image:"images/carrousel/07-fils-de-piqure.jpg", legende:"Les fils de piqûre, prêts à être tirés" },
+  { image:"images/carrousel/08-arete-piquee.jpg", legende:"Une arête piquée à la main" }
+];
+/* ===== Fin des modifications ===== */
+
+const DESSIN = {
+  chaise:`<svg viewBox="0 0 100 120" fill="none" stroke="#8A7C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8v62M70 8v62M30 18h40M30 32h40M30 46h40M22 70h56l-3 8H25zM27 78l-4 38M73 78l4 38M25 100h50"/></svg>`,
+  meuble:`<svg viewBox="0 0 120 110" fill="none" stroke="#8A7C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h104v8H8zM14 22h92v68H14zM14 44h92M14 67h92M52 33h16M52 56h16M52 79h16M18 90l-2 14M102 90l2 14"/></svg>`
+};
+DESSIN.fauteuil = DESSIN.chaise;
+function secours(img, type){ img.replaceWith(document.createRange().createContextualFragment(DESSIN[type] || DESSIN.chaise)); }
+
+const ANIM = document.documentElement.classList.contains('anim');
+const grille = document.getElementById('grille');
+function afficher(f){
+  const liste = CREATIONS.filter(c => f==='tout' || (f==='dispo' ? !c.vendu : c.categorie===f));
+  grille.innerHTML = liste.length ? liste.map((c, i) => `
+    <article class="piece${c.vendu?' vendue':''}" style="--i:${i}">
+      <div class="photo">${c.image ? `<img src="${c.image}" alt="${c.titre}" loading="lazy"${c.cadrage ? ` style="object-position:${c.cadrage}"` : ''} onerror="secours(this,'${c.categorie}')">` : (DESSIN[c.categorie] || DESSIN.chaise)}</div>
+      <h3>${c.titre}</h3>
+      ${c.detail ? `<p class="detail">${c.detail}</p>` : ''}
+      <p class="prix">${c.vendu ? 'Vendu' : (c.prix || 'Prix sur demande')}</p>
+    </article>`).join('')
+    : `<p class="vide">Aucune pièce dans cette catégorie pour le moment.</p>`;
+}
+afficher('tout');
+document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  // Fondu : la grille s'efface, change, puis les pièces réapparaissent
+  if (!ANIM) { afficher(b.dataset.f); return; }
+  grille.classList.add('sortie');
+  setTimeout(() => { afficher(b.dataset.f); grille.classList.remove('sortie'); }, 220);
+}));
+
+const c = [];
+c.push(`<li><small>E‑mail</small><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
+if (CONTACT.telephone) c.push(`<li><small>Téléphone</small><a href="tel:${CONTACT.telephone.replace(/\s/g,'')}">${CONTACT.telephone}</a></li>`);
+if (CONTACT.instagram) c.push(`<li><small>Instagram</small><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}</a></li>`);
+if (CONTACT.lieu) c.push(`<li><small>Atelier</small>${CONTACT.lieu}</li>`);
+document.getElementById('coord').innerHTML = c.join('');
+document.getElementById('annee').textContent = new Date().getFullYear();
+
+/* ===== Carrousel ===== */
+(function(){
+  const piste = document.getElementById('piste'), pts = document.getElementById('points');
+  const prec = document.querySelector('.car-btn.prec'), suiv = document.querySelector('.car-btn.suiv');
+  piste.innerHTML = ATELIER.map((p, i) => `
+    <figure class="car-diapo" aria-label="Photo ${i+1} sur ${ATELIER.length}">
+      <img src="${p.image}" alt="${p.legende}" loading="lazy" draggable="false">
+      <figcaption>${p.legende}</figcaption>
+    </figure>`).join('');
+  const diapos = [...piste.children];
+  const pas = () => diapos.length > 1 ? diapos[1].offsetLeft - diapos[0].offsetLeft : piste.clientWidth;
+  const positions = () => Math.max(1, Math.round((piste.scrollWidth - piste.clientWidth) / pas()) + 1);
+  const aller = i => piste.scrollTo({ left: i * pas(), behavior: ANIM ? 'smooth' : 'auto' });
+  const actuel = () => Math.round(piste.scrollLeft / pas());
+
+  function points(){
+    const n = positions();
+    pts.innerHTML = n > 1 ? Array.from({length:n}, (_, i) => `<button aria-label="Aller à la photo ${i+1}"></button>`).join('') : '';
+    [...pts.children].forEach((b, i) => b.addEventListener('click', () => aller(i)));
+    maj();
+  }
+  function maj(){
+    const i = actuel(), fin = piste.scrollLeft >= piste.scrollWidth - piste.clientWidth - 2;
+    [...pts.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+    prec.disabled = piste.scrollLeft <= 2;
+    suiv.disabled = fin;
+  }
+  prec.addEventListener('click', () => aller(actuel() - 1));
+  suiv.addEventListener('click', () => aller(actuel() + 1));
+  piste.addEventListener('scroll', () => requestAnimationFrame(maj), { passive: true });
+  piste.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); aller(actuel() + 1); }
+    if (e.key === 'ArrowLeft')  { e.preventDefault(); aller(actuel() - 1); }
+  });
+
+  // Glisser à la souris (au doigt, le défilement natif s'en charge)
+  let depart = null;
+  piste.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    depart = { x: e.clientX, scroll: piste.scrollLeft };
+    piste.classList.add('glisse'); piste.setPointerCapture(e.pointerId);
+  });
+  piste.addEventListener('pointermove', e => { if (depart) piste.scrollLeft = depart.scroll - (e.clientX - depart.x); });
+  const lacher = () => {
+    if (!depart) return;
+    const delta = piste.scrollLeft - depart.scroll; depart = null;
+    piste.classList.remove('glisse');
+    aller(Math.max(0, Math.min(positions() - 1, Math.round(piste.scrollLeft / pas() + Math.sign(delta) * 0.3))));
+  };
+  piste.addEventListener('pointerup', lacher);
+  piste.addEventListener('pointercancel', lacher);
+
+  addEventListener('resize', points);
+  points();
+})();
+
+/* ===== Animations au défilement ===== */
+function animer(){
+  if (!ANIM || !('IntersectionObserver' in window)) {
+    document.documentElement.classList.remove('anim');
+    return;
+  }
+  // Éléments qui apparaissent en fondu
+  document.querySelectorAll('.deco, section h2, .chapeau, .filtres, .carrousel, .apropos p, .portrait, .coord')
+    .forEach(el => el.classList.add('reveal'));
+  // Étapes de restauration, l'une après l'autre
+  document.querySelectorAll('.etapes li').forEach((li, i) => { li.classList.add('reveal'); li.style.setProperty('--i', i); });
+
+  const obs = new IntersectionObserver(entrees => entrees.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+  }), { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal, .separateur, .grille').forEach(el => obs.observe(el));
+
+  // Les photos des créations s'inclinent en suivant la souris
+  if (matchMedia('(hover: hover)').matches) {
+    grille.addEventListener('pointermove', e => {
+      const p = e.target.closest('.photo'); if (!p) return;
+      const r = p.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      p.classList.add('suivi');
+      p.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+      p.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+    });
+    grille.addEventListener('pointerout', e => {
+      const p = e.target.closest('.photo');
+      if (!p || p.contains(e.relatedTarget)) return;
+      p.classList.remove('suivi');
+      p.style.removeProperty('--rx'); p.style.removeProperty('--ry');
+    });
+  }
+
+  // Parallaxe douce sur la grande photo d'accueil
+  const hero = document.querySelector('.hero'), img = hero && hero.querySelector('img');
+  if (!img) return;
+  let attente = false;
+  const bouger = () => {
+    const r = hero.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const max = r.height * 0.1;
+      const y = Math.max(-max, Math.min(max, -r.top * 0.15));
+      img.style.transform = `translateY(${y}px)`;
+    }
+    attente = false;
+  };
+  addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(bouger); } }, { passive: true });
+  bouger();
+}
+animer();
+</script>
+</body>
+</html>

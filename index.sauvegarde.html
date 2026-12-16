@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valérie's Workshop, chaises et meubles en bois restaurés</title>
+<meta name="description" content="Chaises et meubles anciens en bois massif, chinés et restaurés à la main par Valérie.">
+<style>
+@font-face{font-family:"Playwrite FR Moderne";src:url(fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --fond:#D9C9AC;
+  --encre:#2B2721;
+  --doux:#5F5649;
+  --trait:#B9A684;
+  --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
+  --texte:"Work Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:1.05rem;line-height:1.65;text-align:center}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+.wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
+
+/* En-tête */
+header{padding:3.5rem 0 1rem}
+.logo{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2rem,5.5vw,3.6rem);line-height:1.5;text-decoration:none;display:inline-block}
+.sous-titre{color:var(--doux);margin-top:.3rem}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2rem;margin-top:1.8rem}
+nav a{text-decoration:none;font-weight:500;font-size:.98rem}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* Accueil */
+.accueil{padding:2.5rem 0 5rem}
+.accueil img{width:min(820px,100%);aspect-ratio:16/10;object-fit:cover;object-position:center;margin-inline:auto;border-radius:4px}
+.accueil p{max-width:40ch;margin:2rem auto 0;font-size:1.15rem}
+.btn{display:inline-block;margin-top:1.6rem;padding:.85rem 1.8rem;border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:500}
+.btn:hover{background:var(--encre);color:var(--fond)}
+
+/* Titres */
+section{padding:4.5rem 0}
+h2{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.4rem);line-height:1.6}
+.chapeau{max-width:52ch;margin:.6rem auto 0;color:var(--doux)}
+.separateur{width:60px;height:1.5px;background:var(--trait);margin:0 auto}
+
+/* Créations */
+.filtres{display:flex;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.filtres button{font:500 .95rem var(--texte);padding:.5rem 1.15rem;border:1.5px solid var(--encre);border-radius:999px;background:transparent;color:var(--encre);cursor:pointer}
+.filtres button[aria-pressed="true"]{background:var(--encre);color:var(--fond)}
+.grille{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2rem;margin-top:3rem}
+.piece{display:flex;flex-direction:column;align-items:center}
+.photo{width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#E6DAC4;display:flex;align-items:center;justify-content:center}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+.photo svg{width:55%;height:55%}
+.piece h3{font-weight:600;font-size:1.1rem;margin-top:1rem}
+.detail{font-size:.92rem;color:var(--doux)}
+.prix{font-weight:500;margin-top:.3rem}
+.vendue .photo img{opacity:.6}
+.vendue .prix{color:var(--doux)}
+.vide{grid-column:1/-1;color:var(--doux)}
+
+/* Étapes */
+.etapes{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:2.5rem;counter-reset:n}
+.etapes li{counter-increment:n}
+.etapes li::before{content:counter(n);display:block;font-family:var(--manuscrite);font-size:1.8rem;line-height:1.6}
+.etapes h3{font-weight:600;font-size:1.05rem}
+.etapes p{font-size:.95rem;color:var(--doux);margin-top:.3rem}
+
+/* À propos */
+.portrait{width:min(380px,100%);aspect-ratio:1;object-fit:cover;object-position:center;border-radius:50%;margin:2.2rem auto 0}
+.apropos p{max-width:56ch;margin:1.2rem auto 0}
+.signature{font-family:var(--manuscrite);font-size:1.6rem;line-height:1.6}
+
+/* Contact */
+.coord{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem 3rem;margin-top:2rem}
+.coord small{display:block;color:var(--doux);font-size:.85rem}
+.coord a{text-decoration:none;border-bottom:1.5px solid var(--trait)}
+.coord a:hover{border-color:var(--encre)}
+
+footer{padding:2.5rem 0 3rem;font-size:.88rem;color:var(--doux)}
+footer a{margin-left:1rem}
+
+@media (max-width:860px){
+  .grille{grid-template-columns:repeat(2,1fr)}
+  .etapes{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:540px){
+  .grille{grid-template-columns:1fr}
+  .etapes{grid-template-columns:1fr}
+  section{padding:3.5rem 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">Valérie's Workshop</a>
+    <p class="sous-titre">Chaises et meubles en bois, restaurés à la main</p>
+    <nav aria-label="Menu principal">
+      <a href="#creations">Créations</a>
+      <a href="#restauration">Restauration</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="accueil">
+  <div class="wrap">
+    <img src="https://images.unsplash.com/photo-1763337925283-9ed80c77bb6e?w=1400&q=80&auto=format&fit=crop" alt="Chaises anciennes en bois dans l'atelier" onerror="this.style.display='none'">
+    <p>Des meubles anciens chinés puis restaurés avec patience, pour qu'ils servent encore longtemps.</p>
+    <a class="btn" href="#creations">Voir les créations</a>
+  </div>
+</div>
+
+<div class="separateur"></div>
+
+<section id="creations">
+  <div class="wrap">
+    <h2>Les créations</h2>
+    <p class="chapeau">Chaque pièce est unique. Les pièces vendues restent affichées pour montrer le travail réalisé.</p>
+    <div class="filtres" role="group" aria-label="Filtrer les créations">
+      <button data-f="tout" aria-pressed="true">Tout</button>
+      <button data-f="chaise" aria-pressed="false">Chaises</button>
+      <button data-f="meuble" aria-pressed="false">Meubles</button>
+      <button data-f="dispo" aria-pressed="false">Disponibles</button>
+    </div>
+    <div class="grille" id="grille"></div>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section id="restauration">
+  <div class="wrap">
+    <h2>La restauration</h2>
+    <p class="chapeau">Chaque meuble passe par les mêmes étapes avant de rejoindre une nouvelle maison.</p>
+    <ol class="etapes">
+      <li><h3>Choisir</h3><p>Seuls les meubles en bois massif et bien assemblés entrent à l'atelier.</p></li>
+      <li><h3>Décaper</h3><p>Les vieux vernis sont retirés à la main pour retrouver le bois d'origine.</p></li>
+      <li><h3>Réparer</h3><p>Assemblages recollés, pieds consolidés, pièces manquantes retaillées.</p></li>
+      <li><h3>Finir</h3><p>Huile, cire d'abeille ou peinture naturelle selon le bois.</p></li>
+    </ol>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section class="apropos" id="apropos">
+  <div class="wrap">
+    <h2>À propos</h2>
+    <img class="portrait" src="https://images.unsplash.com/photo-1497219055242-93359eeed651?w=800&q=80&auto=format&fit=crop" alt="Travail du bois au ciseau" loading="lazy" onerror="this.style.display='none'">
+    <p>Je m'appelle Valérie. Tout a commencé avec une chaise paillée que personne ne voulait sur un vide‑grenier. Aujourd'hui je restaure surtout des chaises et des meubles en bois massif.</p>
+    <p>J'aime garder les traces du temps qui racontent l'histoire d'un meuble, tout en le rendant solide pour les années à venir.</p>
+    <p class="signature">Valérie</p>
+  </div>
+</section>
+
+<div class="separateur"></div>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="chapeau">Une pièce vous plaît ou vous avez un meuble à restaurer ? Écrivez‑moi, je vous réponds avec plaisir.</p>
+    <ul class="coord" id="coord"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="annee"></span> Valérie's Workshop <a href="mentions-legales.html">Mentions légales</a>
+</footer>
+
+<script>
+/* ==========================================================
+   À MODIFIER  ·  coordonnées et liste des créations
+   Pour une photo à vous, mettez le fichier dans "images"
+   et écrivez par exemple  image: "images/chaise-1.jpg"
+   ========================================================== */
+const CONTACT = {
+  email: "contact@votre-domaine.fr",
+  telephone: "06 00 00 00 00",
+  instagram: "valeries.workshop",
+  lieu: "Visite sur rendez‑vous"
+};
+
+const U = id => `https://images.unsplash.com/photo-${id}?w=800&q=80&auto=format&fit=crop`;
+
+const CREATIONS = [
+  { titre:"Commode trois tiroirs", categorie:"meuble", bois:"Chêne massif", dimensions:"L 110, P 50, H 85 cm", prix:"480 €", vendu:false, image:U("1544691560-fc2053d97726") },
+  { titre:"Chaise paysanne", categorie:"chaise", bois:"Hêtre", dimensions:"H 86 cm", prix:"85 €", vendu:false, image:U("1771254077475-175e329486c7") },
+  { titre:"Chaise tournée", categorie:"chaise", bois:"Merisier", dimensions:"H 88 cm", prix:"120 €", vendu:false, image:U("1650476524564-f94dc9669067") },
+  { titre:"Bureau à trois tiroirs", categorie:"meuble", bois:"Noyer", dimensions:"L 120, P 60, H 76 cm", prix:"560 €", vendu:false, image:U("1772761482020-3cea792b5de7") },
+  { titre:"Chaise d'atelier", categorie:"chaise", bois:"Chêne", dimensions:"H 82 cm", prix:"95 €", vendu:true, image:U("1699588772787-1eed3b726e0a") },
+  { titre:"Chiffonnier cinq tiroirs", categorie:"meuble", bois:"Pin massif", dimensions:"L 60, P 42, H 120 cm", prix:"340 €", vendu:false, image:U("1786953835509-950e265ed7c8") },
+  { titre:"Coffre sculpté", categorie:"meuble", bois:"Chêne", dimensions:"L 95, P 48, H 55 cm", prix:"390 €", vendu:false, image:U("1771692826259-690f753d3004") },
+  { titre:"Vitrine à petits carreaux", categorie:"meuble", bois:"Merisier", dimensions:"L 90, P 40, H 180 cm", prix:"620 €", vendu:false, image:U("1777027518757-a977cadb3739") },
+  { titre:"Chaise à barreaux", categorie:"chaise", bois:"Frêne", dimensions:"H 87 cm", prix:"90 €", vendu:false, image:U("1730373451883-45a448eb9bfc") }
+];
+/* ===== Fin des modifications ===== */
+
+const DESSIN = {
+  chaise:`<svg viewBox="0 0 100 120" fill="none" stroke="#8A7C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8v62M70 8v62M30 18h40M30 32h40M30 46h40M22 70h56l-3 8H25zM27 78l-4 38M73 78l4 38M25 100h50"/></svg>`,
+  meuble:`<svg viewBox="0 0 120 110" fill="none" stroke="#8A7C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14h104v8H8zM14 22h92v68H14zM14 44h92M14 67h92M52 33h16M52 56h16M52 79h16M18 90l-2 14M102 90l2 14"/></svg>`
+};
+function secours(img, type){ img.replaceWith(document.createRange().createContextualFragment(DESSIN[type])); }
+
+const grille = document.getElementById('grille');
+function afficher(f){
+  const liste = CREATIONS.filter(c => f==='tout' || (f==='dispo' ? !c.vendu : c.categorie===f));
+  grille.innerHTML = liste.length ? liste.map(c => `
+    <article class="piece${c.vendu?' vendue':''}">
+      <div class="photo">${c.image ? `<img src="${c.image}" alt="${c.titre}" loading="lazy" onerror="secours(this,'${c.categorie}')">` : DESSIN[c.categorie]}</div>
+      <h3>${c.titre}</h3>
+      <p class="detail">${c.bois}, ${c.dimensions}</p>
+      <p class="prix">${c.vendu ? 'Vendu' : c.prix}</p>
+    </article>`).join('')
+    : `<p class="vide">Aucune pièce dans cette catégorie pour le moment.</p>`;
+}
+afficher('tout');
+document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  afficher(b.dataset.f);
+}));
+
+const c = [];
+c.push(`<li><small>E‑mail</small><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
+if (CONTACT.telephone) c.push(`<li><small>Téléphone</small><a href="tel:${CONTACT.telephone.replace(/\s/g,'')}">${CONTACT.telephone}</a></li>`);
+if (CONTACT.instagram) c.push(`<li><small>Instagram</small><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}</a></li>`);
+if (CONTACT.lieu) c.push(`<li><small>Atelier</small>${CONTACT.lieu}</li>`);
+document.getElementById('coord').innerHTML = c.join('');
+document.getElementById('annee').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
