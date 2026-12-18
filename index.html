@@ -14,8 +14,9 @@
 :root{
   --fond:#D9C9AC;
   --encre:#2B2721;
-  --doux:#5F5649;
+  --doux:#554C40;
   --trait:#B9A684;
+  --lien:#7A6C56;
   --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
   --texte:"Work Sans", system-ui, sans-serif;
 }
@@ -26,6 +27,13 @@ body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-siz
 img{display:block;max-width:100%}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+main:focus{outline:none}
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.lecteur{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Lien « Aller au contenu », visible seulement quand on navigue au clavier */
+.evitement{position:fixed;top:.8rem;left:50%;z-index:20;transform:translate(-50%,-200%);background:var(--encre);color:var(--fond);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.evitement:focus{transform:translate(-50%,0)}
+.titre-site{font-size:1rem;font-weight:400;line-height:1}
 .wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
 
 /* En-tête */
@@ -53,7 +61,7 @@ nav a:hover::after,nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
 .accueil .btn{border-width:2px;font-weight:600;background-color:rgba(217,201,172,.6)}
 /* Petite flèche qui invite à descendre */
 .descendre{position:absolute;bottom:1.8rem;left:50%;z-index:1;width:28px;height:28px;margin-left:-14px;color:var(--encre)}
-.descendre svg{width:100%;height:100%;animation:rebond 2.2s 3s ease-in-out infinite}
+.descendre svg{width:100%;height:100%;animation:rebond 2.2s 3s ease-in-out 2}
 @keyframes rebond{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 /* Bouton qui se remplit de gauche à droite */
 .btn{display:inline-block;margin-top:1.6rem;padding:.85rem 1.8rem;border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:500;
@@ -119,9 +127,10 @@ h2{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.
 .car-btn:disabled{opacity:.25;cursor:default;background:var(--fond);color:var(--encre)}
 .car-btn.prec{left:-23px}
 .car-btn.suiv{right:-23px}
-.car-points{display:flex;justify-content:center;gap:.6rem;margin-top:.4rem}
-.car-points button{width:10px;height:10px;padding:0;border-radius:50%;border:1.5px solid var(--encre);background:transparent;cursor:pointer;transition:background-color .3s,transform .3s}
-.car-points button[aria-current="true"]{background:var(--encre);transform:scale(1.2)}
+.car-points{display:flex;justify-content:center;gap:.1rem;margin-top:.2rem}
+.car-points button{width:24px;height:24px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.car-points button::before{content:"";width:10px;height:10px;border-radius:50%;border:1.5px solid var(--encre);transition:background-color .3s,transform .3s}
+.car-points button[aria-current="true"]::before{background:var(--encre);transform:scale(1.2)}
 @media (max-width:860px){.car-diapo{flex-basis:calc((100% - 1.5rem) / 2)}}
 @media (max-width:540px){.car-diapo{flex-basis:80%}.car-btn.prec{left:-10px}.car-btn.suiv{right:-10px}}
 
@@ -133,14 +142,14 @@ h2{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.
 /* Contact */
 .coord{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem 3rem;margin-top:2rem}
 .coord small{display:block;color:var(--doux);font-size:.85rem}
-.coord a{text-decoration:none;border-bottom:1.5px solid var(--trait)}
+.coord a{text-decoration:none;border-bottom:1.5px solid var(--lien)}
 .coord a:hover{border-color:var(--encre)}
 
 /* ===== Petits outils de tapissier en décoration ===== */
 section{position:relative}
 .deco{position:absolute;top:1.4rem;width:44px;height:44px;color:#8A7C66;opacity:.8;pointer-events:none}
 .deco svg{width:100%;height:100%;transform:rotate(var(--r,0deg));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.anim .deco svg{animation:balancer 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.anim .deco svg{animation:balancer 4.5s ease-in-out 1}
 @keyframes balancer{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 6deg)) translateY(-3px)}}
 @media (max-width:540px){.deco{width:32px;height:32px;top:1rem}}
 
@@ -193,7 +202,7 @@ nav{animation:monter .8s 1.3s both}
 .rgpd[hidden]{display:none}
 .rgpd strong{display:block;font-family:var(--manuscrite);font-weight:400;font-size:1.3rem;line-height:1.6}
 .rgpd p{color:var(--doux);margin-top:.3rem}
-.rgpd p a{border-bottom:1.5px solid var(--trait);text-decoration:none}
+.rgpd p a{border-bottom:1.5px solid var(--lien);text-decoration:none}
 .rgpd .btn{margin-top:1rem;font:500 .95rem var(--texte);color:var(--encre);cursor:pointer;background-color:transparent;padding:.6rem 1.5rem}
 
 @media (max-width:540px){
@@ -215,9 +224,11 @@ nav{animation:monter .8s 1.3s both}
   <symbol id="o-clous" viewBox="0 0 48 48"><path d="M8 22a7 7 0 0 1 14 0zM15 22v16"/><path d="M27 28a5.5 5.5 0 0 1 11 0zM32.5 28v12"/><path d="M34 12a4 4 0 0 1 8 0zM38 12v9"/></symbol>
 </svg>
 
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
 <header>
   <div class="wrap">
-    <a class="logo" href="#">l'Atelier de Valérie</a>
+    <h1 class="titre-site"><a class="logo" href="#contenu">l'Atelier de Valérie</a></h1>
     <p class="sous-titre">Chaises et meubles en bois, restaurés à la main</p>
     <nav aria-label="Menu principal">
       <a href="#creations">Créations</a>
@@ -228,7 +239,7 @@ nav{animation:monter .8s 1.3s both}
   </div>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <div class="accueil">
   <div class="hero"><img src="https://images.unsplash.com/photo-1763337925283-9ed80c77bb6e?w=2000&q=80&auto=format&fit=crop" alt="Chaises anciennes en bois dans l'atelier" onerror="this.parentNode.style.display='none'"></div>
   <div class="wrap">
@@ -245,13 +256,14 @@ nav{animation:monter .8s 1.3s both}
   <span class="deco" style="right:9%;top:2.6rem;--r:12deg;--d:-2s"><svg><use href="#o-bobine"/></svg></span>
   <div class="wrap">
     <h2>Les créations</h2>
-    <p class="chapeau">Chaque pièce est unique. Les pièces vendues restent affichées pour montrer le travail réalisé.</p>
+    <p class="chapeau">Chaque pièce est unique. Les pièces vendues restent affichées pour montrer le travail réalisé. Prix indiqués TTC.</p>
     <div class="filtres" role="group" aria-label="Filtrer les créations">
-      <button data-f="tout" aria-pressed="true">Tout</button>
-      <button data-f="chaise" aria-pressed="false">Chaises</button>
-      <button data-f="fauteuil" aria-pressed="false">Fauteuils</button>
-      <button data-f="dispo" aria-pressed="false">Disponibles</button>
+      <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-f="chaise" aria-pressed="false">Chaises</button>
+      <button type="button" data-f="fauteuil" aria-pressed="false">Fauteuils</button>
+      <button type="button" data-f="dispo" aria-pressed="false">Disponibles</button>
     </div>
+    <p class="lecteur" id="annonce-grille" aria-live="polite"></p>
     <div class="grille" id="grille"></div>
   </div>
 </section>
@@ -271,9 +283,10 @@ nav{animation:monter .8s 1.3s both}
       <li><h3>Finir</h3><p>Huile, cire d'abeille ou peinture naturelle selon le bois.</p></li>
     </ol>
     <div class="carrousel" role="region" aria-roledescription="carrousel" aria-label="Photos de l'atelier">
-      <button class="car-btn prec" aria-label="Photos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="car-piste" id="piste" tabindex="0" aria-label="Faites défiler les photos avec les flèches du clavier"></div>
-      <button class="car-btn suiv" aria-label="Photos suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="car-btn prec" aria-label="Photos précédentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="car-piste" id="piste" tabindex="0" role="group" aria-label="Photos, utilisez les flèches gauche et droite pour les faire défiler"></div>
+      <p class="lecteur" id="annonce-car" aria-live="polite"></p>
+      <button type="button" class="car-btn suiv" aria-label="Photos suivantes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
       <div class="car-points" id="points"></div>
     </div>
   </div>
@@ -307,12 +320,12 @@ nav{animation:monter .8s 1.3s both}
 </main>
 
 <footer>
-  © <span id="annee"></span> Valérie's Workshop <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a>
+  © <span id="annee"></span> Valérie's Workshop <a href="mentions-legales.html">Mentions légales</a> · <a href="politique-confidentialite.html">Confidentialité</a> · <a href="cgv.html">CGV</a>
 </footer>
 
 <div class="rgpd" id="rgpd" role="region" aria-label="Information sur vos données" hidden>
   <strong>Vos données</strong>
-  <p>Ce site n'utilise aucun cookie, ni outil de suivi ou de publicité. Vos données ne sont pas collectées. <a href="politique-confidentialite.html">En savoir plus</a></p>
+  <p>Ce site n'utilise aucun cookie, ni outil de suivi ou de publicité. Vos données ne sont pas collectées. <a href="politique-confidentialite.html">En savoir plus sur vos données</a></p>
   <button class="btn" type="button" id="rgpd-ok">J'ai compris</button>
 </div>
 <script>
@@ -380,26 +393,28 @@ function afficher(f){
   const liste = CREATIONS.filter(c => f==='tout' || (f==='dispo' ? !c.vendu : c.categorie===f));
   grille.innerHTML = liste.length ? liste.map((c, i) => `
     <article class="piece${c.vendu?' vendue':''}" style="--i:${i}">
-      <div class="photo">${c.image ? `<img src="${c.image}" alt="${c.titre}" loading="lazy"${c.cadrage ? ` style="object-position:${c.cadrage}"` : ''} onerror="secours(this,'${c.categorie}')">` : (DESSIN[c.categorie] || DESSIN.chaise)}</div>
+      <div class="photo">${c.image ? `<img src="${c.image}" alt="${c.titre}${c.detail ? ', ' + c.detail.charAt(0).toLowerCase() + c.detail.slice(1) : ''}" loading="lazy"${c.cadrage ? ` style="object-position:${c.cadrage}"` : ''} onerror="secours(this,'${c.categorie}')">` : (DESSIN[c.categorie] || DESSIN.chaise)}</div>
       <h3>${c.titre}</h3>
       ${c.detail ? `<p class="detail">${c.detail}</p>` : ''}
       <p class="prix">${c.vendu ? 'Vendu' : (c.prix || 'Prix sur demande')}</p>
     </article>`).join('')
     : `<p class="vide">Aucune pièce dans cette catégorie pour le moment.</p>`;
+  return liste.length;
 }
 afficher('tout');
 document.querySelectorAll('.filtres button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.filtres button').forEach(x => x.setAttribute('aria-pressed', x===b));
   // Fondu : la grille s'efface, change, puis les pièces réapparaissent
-  if (!ANIM) { afficher(b.dataset.f); return; }
+  const annoncer = n => { document.getElementById('annonce-grille').textContent = n ? `${n} pièce${n>1?'s':''} affichée${n>1?'s':''}` : 'Aucune pièce dans cette catégorie'; };
+  if (!ANIM) { annoncer(afficher(b.dataset.f)); return; }
   grille.classList.add('sortie');
-  setTimeout(() => { afficher(b.dataset.f); grille.classList.remove('sortie'); }, 220);
+  setTimeout(() => { annoncer(afficher(b.dataset.f)); grille.classList.remove('sortie'); }, 220);
 }));
 
 const c = [];
 c.push(`<li><small>E‑mail</small><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
 if (CONTACT.telephone) c.push(`<li><small>Téléphone</small><a href="tel:${CONTACT.telephone.replace(/\s/g,'')}">${CONTACT.telephone}</a></li>`);
-if (CONTACT.instagram) c.push(`<li><small>Instagram</small><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}</a></li>`);
+if (CONTACT.instagram) c.push(`<li><small>Instagram</small><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}<span class="lecteur"> (nouvel onglet)</span></a></li>`);
 if (CONTACT.lieu) c.push(`<li><small>Atelier</small>${CONTACT.lieu}</li>`);
 document.getElementById('coord').innerHTML = c.join('');
 document.getElementById('annee').textContent = new Date().getFullYear();
@@ -409,9 +424,9 @@ document.getElementById('annee').textContent = new Date().getFullYear();
   const piste = document.getElementById('piste'), pts = document.getElementById('points');
   const prec = document.querySelector('.car-btn.prec'), suiv = document.querySelector('.car-btn.suiv');
   piste.innerHTML = ATELIER.map((p, i) => `
-    <figure class="car-diapo" aria-label="Photo ${i+1} sur ${ATELIER.length}">
+    <figure class="car-diapo" role="group" aria-roledescription="photo" aria-label="${i+1} sur ${ATELIER.length}">
       <img src="${p.image}" alt="${p.legende}" loading="lazy" draggable="false">
-      <figcaption>${p.legende}</figcaption>
+      <figcaption aria-hidden="true">${p.legende}</figcaption>
     </figure>`).join('');
   const diapos = [...piste.children];
   const pas = () => diapos.length > 1 ? diapos[1].offsetLeft - diapos[0].offsetLeft : piste.clientWidth;
@@ -421,13 +436,15 @@ document.getElementById('annee').textContent = new Date().getFullYear();
 
   function points(){
     const n = positions();
-    pts.innerHTML = n > 1 ? Array.from({length:n}, (_, i) => `<button aria-label="Aller à la photo ${i+1}"></button>`).join('') : '';
+    pts.innerHTML = n > 1 ? Array.from({length:n}, (_, i) => `<button type="button" aria-label="Aller à la position ${i+1} sur ${n}"></button>`).join('') : '';
     [...pts.children].forEach((b, i) => b.addEventListener('click', () => aller(i)));
     maj();
   }
+  let dernier = 0;
   function maj(){
     const i = actuel(), fin = piste.scrollLeft >= piste.scrollWidth - piste.clientWidth - 2;
     [...pts.children].forEach((b, k) => b.setAttribute('aria-current', k === i));
+    if (i !== dernier && ATELIER[i]) { dernier = i; document.getElementById('annonce-car').textContent = `Photo ${i+1} sur ${ATELIER.length} : ${ATELIER[i].legende}`; }
     prec.disabled = piste.scrollLeft <= 2;
     suiv.disabled = fin;
   }
@@ -437,6 +454,8 @@ document.getElementById('annee').textContent = new Date().getFullYear();
   piste.addEventListener('keydown', e => {
     if (e.key === 'ArrowRight') { e.preventDefault(); aller(actuel() + 1); }
     if (e.key === 'ArrowLeft')  { e.preventDefault(); aller(actuel() - 1); }
+    if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    if (e.key === 'End')  { e.preventDefault(); aller(positions() - 1); }
   });
 
   // Glisser à la souris (au doigt, le défilement natif s'en charge)

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions générales de vente · l'Atelier de Valérie</title>
+<style>
+@font-face{font-family:"Playwrite FR Moderne";src:url(fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --fond:#D9C9AC;
+  --encre:#2B2721;
+  --doux:#554C40;
+  --trait:#B9A684;
+  --lien:#7A6C56;
+  --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
+  --texte:"Work Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:1.05rem;line-height:1.65;text-align:center}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+main:focus{outline:none}
+.lecteur{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.evitement{position:fixed;top:.8rem;left:50%;z-index:20;transform:translate(-50%,-200%);background:var(--encre);color:var(--fond);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.evitement:focus{transform:translate(-50%,0)}
+.wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
+
+/* En-tête */
+header{padding:3.5rem 0 1rem}
+.logo{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.5;text-decoration:none;display:inline-block}
+.sous-titre{font-weight:500;font-size:clamp(1rem,1.6vw,1.15rem);margin-top:.2rem}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:1.8rem}
+nav a{position:relative;text-decoration:none;font-weight:600;font-size:1.08rem}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0.5 10 3 T20 3' fill='none' stroke='%232B2721' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/20px 6px;
+  clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
+nav a:hover::after,nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
+
+/* Contenu */
+section{position:relative;padding:3.5rem 0 4.5rem}
+h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.6}
+.chapeau{max-width:52ch;margin:.6rem auto 0;color:var(--doux)}
+.separateur{width:60px;height:1.5px;background:var(--trait);margin:0 auto}
+.bloc{max-width:56ch;margin:2.8rem auto 0}
+.bloc h2{font-weight:600;font-size:1.1rem;letter-spacing:.02em}
+.bloc h2::after{content:"";display:block;width:36px;height:1.5px;background:var(--trait);margin:.55rem auto .8rem}
+.bloc p{color:var(--doux)}
+.bloc a{text-decoration:none;border-bottom:1.5px solid var(--lien)}
+.bloc a:hover{border-color:var(--encre)}
+
+/* Outils de tapissier en décoration */
+.deco{position:absolute;top:1.4rem;width:44px;height:44px;color:#8A7C66;opacity:.8;pointer-events:none}
+.deco svg{width:100%;height:100%;transform:rotate(var(--r,0deg));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:balancer 4.5s ease-in-out 1}
+@keyframes balancer{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 6deg)) translateY(-3px)}}
+
+footer{padding:2.5rem 0 3rem;font-size:.88rem;color:var(--doux)}
+footer a{margin-left:1rem}
+
+/* Texture de papier sur le fond */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* Animations d'arrivée */
+@keyframes ecrire{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
+@keyframes monter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.logo{animation:ecrire 1.4s cubic-bezier(.45,.1,.35,1) both}
+.sous-titre{animation:monter .8s .8s both}
+nav{animation:monter .8s 1s both}
+main{animation:monter .9s 1.1s both}
+
+@media (max-width:540px){.deco{width:32px;height:32px;top:1rem}section{padding:2.5rem 0 3.5rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="o-marteau" viewBox="0 0 48 48"><path d="M7 8.5h30l3 3-3 3H7l-1.5-3z"/><path d="M22 14.5h4v26a2 2 0 0 1-4 0z"/><path d="M22 34h4"/></symbol>
+  <symbol id="o-bobine" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="4" rx="1.5"/><rect x="12" y="38" width="24" height="4" rx="1.5"/><path d="M16 10v28M32 10v28M16 15h16M16 20h16M16 25h16M16 30h16M16 35h16"/><path d="M32 22c6 2 9 9 4 14" stroke-dasharray="2 2.6"/></symbol>
+</svg>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">l'Atelier de Valérie</a>
+    <p class="sous-titre">Chaises et meubles en bois, restaurés à la main</p>
+    <nav aria-label="Menu principal">
+      <a href="index.html#creations">Créations</a>
+      <a href="index.html#restauration">Restauration</a>
+      <a href="index.html#apropos">À propos</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="separateur"></div>
+<section>
+  <span class="deco" style="left:9%;--r:-15deg"><svg><use href="#o-bobine"/></svg></span>
+  <span class="deco" style="right:10%;top:2.4rem;--r:30deg"><svg><use href="#o-marteau"/></svg></span>
+  <div class="wrap">
+    <h1>Conditions générales de vente</h1>
+    <p class="chapeau">Elles s'appliquent aux meubles vendus et aux restaurations réalisées pour des particuliers. Dernière mise à jour : 18 décembre 2026.</p>
+
+    <div class="bloc">
+      <h2>1. Qui sommes‑nous ?</h2>
+      <p>Prénom Nom, l'Atelier de Valérie, entrepreneuse individuelle, SIRET 000 000 000 00000, Adresse, téléphone 06 00 00 00 00, <a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a>.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>2. Produits et prestations</h2>
+      <p>Les meubles proposés sont des pièces anciennes uniques, restaurées à la main : ils peuvent présenter des traces d'usage qui font partie de leur histoire. Les photos et descriptions sont aussi fidèles que possible.</p>
+      <p>Les restaurations de vos propres meubles font l'objet d'un devis gratuit et détaillé, valable 30 jours.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>3. Prix</h2>
+      <p>Les prix sont indiqués en euros, toutes taxes comprises (TVA non applicable, article 293 B du CGI). Les frais de livraison éventuels sont précisés avant toute commande.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>4. Commande et paiement</h2>
+      <p>La commande d'un meuble ou l'acceptation d'un devis se fait par e‑mail, par téléphone ou à l'atelier. Elle est confirmée par écrit. Le paiement s'effectue par virement, chèque ou espèces. Un acompte de 30 % peut être demandé pour une restauration, le solde étant dû à la livraison.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>5. Retrait et livraison</h2>
+      <p>Les meubles sont à retirer à l'atelier sur rendez‑vous, ou livrés à l'adresse convenue selon un tarif et un délai indiqués lors de la commande, au plus tard 30 jours après celle‑ci.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>6. Droit de rétractation</h2>
+      <p>Si la vente est conclue à distance (par e‑mail ou téléphone) ou en dehors de l'atelier, vous disposez de 14 jours pour vous rétracter sans avoir à vous justifier, à compter de la réception du meuble ou, pour une restauration, de l'acceptation du devis.</p>
+      <p>Pour l'exercer, envoyez‑nous une déclaration claire, par exemple : « Je vous notifie par la présente ma rétractation du contrat portant sur [meuble ou prestation], commandé le [date], reçu le [date]. Nom, adresse, date. » Nous vous remboursons dans les 14 jours, par le même moyen de paiement ; les frais de retour du meuble restent à votre charge.</p>
+      <p>Le droit de rétractation ne s'applique pas à une restauration entièrement réalisée avant la fin de ce délai, si vous avez demandé expressément qu'elle commence et renoncé à ce droit.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>7. Garanties</h2>
+      <p>Tous nos meubles bénéficient de la garantie légale de conformité (articles L.217‑3 et suivants du Code de la consommation), pendant 2 ans à compter de la livraison, et de la garantie des vices cachés (articles 1641 et suivants du Code civil). Pour un bien d'occasion, la durée de la garantie de conformité peut être ramenée à 1 an si cela vous est indiqué avant l'achat.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>8. Litiges</h2>
+      <p>En cas de difficulté, contactez‑nous d'abord : nous cherchons toujours une solution amiable. À défaut, vous pouvez saisir gratuitement le médiateur de la consommation indiqué dans les <a href="mentions-legales.html">mentions légales</a>. Le droit français s'applique.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  © <span id="annee"></span> l'Atelier de Valérie <a href="index.html">Accueil</a> <a href="mentions-legales.html">Mentions légales</a> <a href="politique-confidentialite.html">Confidentialité</a>
+</footer>
+<script>document.getElementById('annee').textContent=new Date().getFullYear()</script>
+</body>
+</html>

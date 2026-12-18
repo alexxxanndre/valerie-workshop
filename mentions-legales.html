@@ -12,8 +12,9 @@
 :root{
   --fond:#D9C9AC;
   --encre:#2B2721;
-  --doux:#5F5649;
+  --doux:#554C40;
   --trait:#B9A684;
+  --lien:#7A6C56;
   --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
   --texte:"Work Sans", system-ui, sans-serif;
 }
@@ -21,6 +22,10 @@
 body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:1.05rem;line-height:1.65;text-align:center}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+main:focus{outline:none}
+.lecteur{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.evitement{position:fixed;top:.8rem;left:50%;z-index:20;transform:translate(-50%,-200%);background:var(--encre);color:var(--fond);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.evitement:focus{transform:translate(-50%,0)}
 .wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
 
 /* En-tête */
@@ -43,12 +48,12 @@ h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.9rem,4vw,2.7r
 .bloc h2{font-weight:600;font-size:1.1rem;letter-spacing:.02em}
 .bloc h2::after{content:"";display:block;width:36px;height:1.5px;background:var(--trait);margin:.55rem auto .8rem}
 .bloc p{color:var(--doux)}
-.bloc a{text-decoration:none;border-bottom:1.5px solid var(--trait)}
+.bloc a{text-decoration:none;border-bottom:1.5px solid var(--lien)}
 .bloc a:hover{border-color:var(--encre)}
 
 /* Outils de tapissier en décoration */
 .deco{position:absolute;top:1.4rem;width:44px;height:44px;color:#8A7C66;opacity:.8;pointer-events:none}
-.deco svg{width:100%;height:100%;transform:rotate(var(--r,0deg));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:balancer 7s ease-in-out infinite;animation-delay:var(--d,0s)}
+.deco svg{width:100%;height:100%;transform:rotate(var(--r,0deg));fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:balancer 4.5s ease-in-out 1}
 @keyframes balancer{0%,100%{transform:rotate(var(--r,0deg))}50%{transform:rotate(calc(var(--r,0deg) + 6deg)) translateY(-3px)}}
 
 footer{padding:2.5rem 0 3rem;font-size:.88rem;color:var(--doux)}
@@ -77,6 +82,8 @@ main{animation:monter .9s 1.1s both}
   <symbol id="o-bobine" viewBox="0 0 48 48"><rect x="12" y="6" width="24" height="4" rx="1.5"/><rect x="12" y="38" width="24" height="4" rx="1.5"/><path d="M16 10v28M32 10v28M16 15h16M16 20h16M16 25h16M16 30h16M16 35h16"/><path d="M32 22c6 2 9 9 4 14" stroke-dasharray="2 2.6"/></symbol>
 </svg>
 
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
 <header>
   <div class="wrap">
     <a class="logo" href="index.html">l'Atelier de Valérie</a>
@@ -90,7 +97,7 @@ main{animation:monter .9s 1.1s both}
   </div>
 </header>
 
-<main>
+<main id="contenu" tabindex="-1">
 <div class="separateur"></div>
 <section>
   <span class="deco" style="left:9%;--r:-15deg;--d:-2s"><svg><use href="#o-bobine"/></svg></span>
@@ -101,12 +108,24 @@ main{animation:monter .9s 1.1s both}
 
     <div class="bloc">
       <h2>Éditrice du site</h2>
-      <p>Prénom Nom<br>Statut (ex. micro‑entreprise)<br>SIRET 000 000 000 00000<br>Adresse<br><a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a></p>
+      <p>Prénom Nom, entrepreneuse individuelle (micro‑entreprise), l'Atelier de Valérie<br>Adresse<br>Téléphone : 06 00 00 00 00<br><a href="mailto:contact@votre-domaine.fr">contact@votre-domaine.fr</a></p>
+      <p>SIRET 000 000 000 00000<br>Immatriculée au Répertoire national des entreprises, activité artisanale (département : 00)<br>TVA non applicable, article 293 B du Code général des impôts</p>
+      <p>Directrice de la publication : Prénom Nom</p>
     </div>
 
     <div class="bloc">
       <h2>Hébergement</h2>
       <p>GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États‑Unis (GitHub Pages)<br>Nom de domaine enregistré auprès d'IONOS SARL, 7 place de la Gare, 57200 Sarreguemines, France<br>SIRET 431 303 775 00016 · RCS Sarreguemines 431 303 775</p>
+    </div>
+
+    <div class="bloc">
+      <h2>Médiation de la consommation</h2>
+      <p>Conformément aux articles L.611‑1 et suivants du Code de la consommation, en cas de litige non résolu directement avec nous, vous pouvez recourir gratuitement au médiateur suivant : Nom du médiateur, adresse, site internet.</p>
+    </div>
+
+    <div class="bloc">
+      <h2>Conditions de vente</h2>
+      <p>Les ventes et prestations de restauration sont régies par nos <a href="cgv.html">conditions générales de vente</a>.</p>
     </div>
 
     <div class="bloc">
@@ -118,7 +137,7 @@ main{animation:monter .9s 1.1s both}
 </main>
 
 <footer>
-  © <span id="annee"></span> l'Atelier de Valérie <a href="index.html">Accueil</a> <a href="politique-confidentialite.html">Confidentialité</a>
+  © <span id="annee"></span> l'Atelier de Valérie <a href="index.html">Accueil</a> <a href="politique-confidentialite.html">Confidentialité</a> <a href="cgv.html">CGV</a>
 </footer>
 <script>document.getElementById('annee').textContent=new Date().getFullYear()</script>
 </body>
