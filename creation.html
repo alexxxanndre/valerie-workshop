@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Création · l'Atelier de Valérie</title>
+<meta name="description" content="Une création de l'Atelier de Valérie : meuble ancien restauré à la main.">
+<style>
+@font-face{font-family:"Playwrite FR Moderne";src:url(fonts/playwrite-fr-moderne-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Work Sans";src:url(fonts/work-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{
+  --fond:#D9C9AC;
+  --encre:#2B2721;
+  --doux:#554C40;
+  --trait:#B9A684;
+  --lien:#7A6C56;
+  --manuscrite:"Playwrite FR Moderne", "Segoe Script", cursive;
+  --texte:"Work Sans", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--encre);font-family:var(--texte);font-size:1.05rem;line-height:1.65;text-align:center}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--encre);outline-offset:4px}
+main:focus{outline:none}
+.lecteur{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.evitement{position:fixed;top:.8rem;left:50%;z-index:20;transform:translate(-50%,-200%);background:var(--encre);color:var(--fond);padding:.6rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;transition:transform .2s}
+.evitement:focus{transform:translate(-50%,0)}
+.wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
+
+/* En-tête */
+header{padding:3.5rem 0 1rem}
+.logo{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2.2rem,6vw,3.8rem);line-height:1.5;text-decoration:none;display:inline-block}
+.sous-titre{font-weight:500;font-size:clamp(1rem,1.6vw,1.15rem);margin-top:.2rem}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 2.2rem;margin-top:1.8rem}
+nav a{position:relative;text-decoration:none;font-weight:600;font-size:1.08rem}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='6' viewBox='0 0 20 6'%3E%3Cpath d='M0 3 Q5 0.5 10 3 T20 3' fill='none' stroke='%232B2721' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x 0 0/20px 6px;
+  clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
+nav a:hover::after,nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
+
+/* Bouton de retour, en haut à gauche */
+.retour{position:absolute;top:1.4rem;left:1.4rem;z-index:3;display:inline-flex;align-items:center;gap:.55rem;padding:.65rem 1.3rem .65rem 1rem;
+  border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem;color:var(--encre);
+  background:linear-gradient(var(--encre),var(--encre)) no-repeat left center/0% 100%;
+  transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .35s ease}
+.retour svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
+.retour:hover,.retour:focus-visible{background-size:100% 100%;color:var(--fond)}
+.retour:hover svg,.retour:focus-visible svg{transform:translateX(-4px)}
+header{padding-top:5.5rem}
+
+/* Fiche de la création */
+section{position:relative;padding:3rem 0 4.5rem}
+.fiche{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center;text-align:left;max-width:980px;margin-inline:auto}
+.cadre{margin:0;transform:rotate(-1.2deg);transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+.cadre:hover{transform:rotate(0) translateY(-4px)}
+.cadre img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:#E6DAC4;box-shadow:0 26px 48px -22px rgba(43,39,33,.6)}
+.categorie{font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}
+h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2rem,4.4vw,3rem);line-height:1.5;margin-top:.3rem}
+.trait{width:60px;height:1.5px;background:var(--trait);margin:1.1rem 0 1.3rem}
+.resume{font-weight:500}
+.description{color:var(--doux);margin-top:1rem}
+.prix{font-size:1.25rem;font-weight:600;margin-top:1.6rem}
+.prix small{display:block;font-size:.85rem;font-weight:400;color:var(--doux)}
+.vendue .cadre img{opacity:.7}
+.btn{display:inline-block;margin-top:1.6rem;padding:.85rem 1.8rem;border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:500;
+  background:linear-gradient(var(--encre),var(--encre)) no-repeat left center/0% 100%;
+  transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .35s ease}
+.btn:hover,.btn:focus-visible{background-size:100% 100%;color:var(--fond)}
+.introuvable{max-width:46ch;margin-inline:auto}
+.introuvable p{color:var(--doux);margin-top:.6rem}
+
+/* Navigation entre les créations */
+.autres{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:980px;margin:4rem auto 0;padding-top:1.6rem;border-top:1.5px solid var(--trait)}
+.autres a{text-decoration:none;font-weight:500;max-width:45%}
+.autres a small{display:block;color:var(--doux);font-size:.85rem;font-weight:400}
+.autres a span{border-bottom:1.5px solid var(--lien)}
+.autres a:hover span{border-color:var(--encre)}
+.autres .suivante{margin-left:auto;text-align:right}
+
+footer{padding:2.5rem 0 3rem;font-size:.88rem;color:var(--doux)}
+footer a{margin-left:1rem}
+
+/* Texture de papier sur le fond */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:multiply;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
+
+/* Animations d'arrivée */
+@keyframes monter{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.retour{animation:monter .7s both}
+.cadre{animation:monter .9s .15s both}
+.texte{animation:monter .9s .35s both}
+
+@media (max-width:760px){
+  .fiche{grid-template-columns:1fr;gap:2.2rem;text-align:center}
+  .trait{margin-inline:auto}
+  .cadre{max-width:440px;margin-inline:auto}
+  .retour{top:1rem;left:1rem}
+  .autres a{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<a class="retour" href="index.html#creations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Retour à l'accueil</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html">l'Atelier de Valérie</a>
+    <p class="sous-titre">Chaises et meubles en bois, restaurés à la main</p>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+<div class="separateur"></div>
+<section>
+  <div class="wrap" id="fiche"></div>
+</section>
+</main>
+
+<footer>
+  © <span id="annee"></span> l'Atelier de Valérie <a href="mentions-legales.html">Mentions légales</a> <a href="politique-confidentialite.html">Confidentialité</a> <a href="cgv.html">CGV</a>
+</footer>
+
+<script src="donnees.js"></script>
+<script>
+/* Page d'une création : le contenu vient de donnees.js, choisi par l'adresse (creation.html?id=...) */
+(function(){
+  const fiche = document.getElementById('fiche');
+  const id = new URLSearchParams(location.search).get('id');
+  const i = CREATIONS.findIndex(c => c.id === id);
+  const echapper = t => String(t).replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[x]);
+
+  if (i < 0) {
+    document.title = "Création introuvable · l'Atelier de Valérie";
+    fiche.innerHTML = `<div class="introuvable"><h1>Création introuvable</h1>
+      <p>Cette pièce n'existe pas ou n'est plus en ligne.</p>
+      <a class="btn" href="index.html#creations">Voir toutes les créations</a></div>`;
+    return;
+  }
+
+  const c = CREATIONS[i];
+  const noms = { chaise:'Chaise', fauteuil:'Fauteuil', tabouret:'Tabouret' };
+  const prix = c.vendu ? 'Vendu' : (c.prix ? echapper(c.prix) : 'Prix sur demande');
+  const sujet = encodeURIComponent(`À propos de : ${c.titre}`);
+  document.title = `${c.titre} · l'Atelier de Valérie`;
+  const meta = document.querySelector('meta[name="description"]');
+  if (c.detail) meta.setAttribute('content', `${c.titre} : ${c.detail}. Restauré à la main par l'Atelier de Valérie.`);
+
+  const prec = CREATIONS[(i - 1 + CREATIONS.length) % CREATIONS.length];
+  const suiv = CREATIONS[(i + 1) % CREATIONS.length];
+
+  fiche.innerHTML = `
+    <article class="fiche${c.vendu ? ' vendue' : ''}">
+      <figure class="cadre">
+        <img src="${echapper(c.image)}" alt="${echapper(c.titre)}${c.detail ? ', ' + echapper(c.detail.charAt(0).toLowerCase() + c.detail.slice(1)) : ''}"${c.cadrage ? ` style="object-position:${echapper(c.cadrage)}"` : ''}>
+      </figure>
+      <div class="texte">
+        <p class="categorie">${noms[c.categorie] || 'Création'}</p>
+        <h1>${echapper(c.titre)}</h1>
+        <div class="trait"></div>
+        ${c.detail ? `<p class="resume">${echapper(c.detail)}</p>` : ''}
+        ${c.description ? `<p class="description">${echapper(c.description)}</p>` : ''}
+        <p class="prix">${prix}${!c.vendu && c.prix ? '<small>Prix TTC, pièce unique</small>' : '<small>Pièce unique</small>'}</p>
+        ${c.vendu ? '' : `<a class="btn" href="mailto:${CONTACT.email}?subject=${sujet}">Me contacter pour cette pièce</a>`}
+      </div>
+    </article>
+    ${CREATIONS.length > 1 ? `<nav class="autres" aria-label="Autres créations">
+      <a href="creation.html?id=${prec.id}"><small>Création précédente</small><span>${echapper(prec.titre)}</span></a>
+      <a class="suivante" href="creation.html?id=${suiv.id}"><small>Création suivante</small><span>${echapper(suiv.titre)}</span></a>
+    </nav>` : ''}`;
+})();
+document.getElementById('annee').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

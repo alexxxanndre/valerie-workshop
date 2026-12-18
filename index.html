@@ -82,18 +82,23 @@ h2{font-family:var(--manuscrite);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.
 .filtres button[aria-pressed="true"]{background:var(--encre);color:var(--fond)}
 .grille{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem 2rem;margin-top:3rem;transition:opacity .22s ease}
 .grille.sortie{opacity:0}
-.piece{display:flex;flex-direction:column;align-items:center}
+.piece{position:relative;display:flex;flex-direction:column;align-items:center}
+.lien-piece{text-decoration:none}
+.lien-piece::after{content:"";position:absolute;inset:0;z-index:1;cursor:pointer}
+.lien-piece:focus-visible{outline:none}
+.piece:has(.lien-piece:focus-visible){outline:2px solid var(--encre);outline-offset:8px;border-radius:6px}
+.piece:hover h3{text-decoration:underline;text-decoration-color:var(--lien);text-underline-offset:4px}
 .photo{width:100%;aspect-ratio:1;overflow:hidden;border-radius:4px;background:#E6DAC4;display:flex;align-items:center;justify-content:center;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease}
 .photo img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 /* Survol des créations : la photo se soulève, pivote un peu et suit la souris,
    comme une vraie photo qu'on attrape */
-.photo{cursor:grab;transform:perspective(800px) translateY(var(--ty,0px)) rotate(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+.photo{transform:perspective(800px) translateY(var(--ty,0px)) rotate(var(--rz,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
   transition:transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
 .photo.suivi{transition:transform .15s ease-out,box-shadow .45s ease}
 .piece:hover .photo{--ty:-6px;box-shadow:0 18px 34px -14px rgba(43,39,33,.55)}
 .anim .piece:nth-child(odd):hover .photo{--rz:-2deg}
 .anim .piece:nth-child(even):hover .photo{--rz:2deg}
-.piece .photo:active{cursor:grabbing;--sc:.97;box-shadow:0 8px 18px -10px rgba(43,39,33,.55)}
+.piece:active .photo{--sc:.97;box-shadow:0 8px 18px -10px rgba(43,39,33,.55)}
 .piece:hover .photo img{transform:scale(1.06)}
 .photo svg{width:55%;height:55%}
 .piece h3{font-weight:600;font-size:1.1rem;margin-top:1rem}
@@ -341,44 +346,9 @@ nav{animation:monter .8s 1.3s both}
 })();
 </script>
 
+<script src="donnees.js"></script>
 <script>
-/* ==========================================================
-   À MODIFIER  ·  coordonnées et liste des créations
-   Pour une photo à vous, mettez le fichier dans "images"
-   et écrivez par exemple  image: "images/chaise-1.jpg"
-   ========================================================== */
-const CONTACT = {
-  email: "contact@votre-domaine.fr",
-  telephone: "06 00 00 00 00",
-  instagram: "valeries.workshop",
-  lieu: "Visite sur rendez‑vous"
-};
-
-/* categorie : "chaise" ou "fauteuil"
-   prix : laissez "" pour afficher « Prix sur demande »
-   cadrage : partie de la photo gardée dans le carré ("50% 50%" = centre, "50% 85%" = plus bas) */
-const CREATIONS = [
-  { titre:"Chaise velours bleu", categorie:"chaise", detail:"Bois peint en blanc, assise en velours bleu roi", prix:"", vendu:false, image:"images/creations/chaise-velours-bleu.jpg", cadrage:"50% 85%" },
-  { titre:"Fauteuil cérusé", categorie:"fauteuil", detail:"Dossier en velours beige, assise en tissu à motifs", prix:"", vendu:false, image:"images/creations/fauteuil-velours-beige.jpg", cadrage:"50% 80%" },
-  { titre:"Fauteuil à losanges", categorie:"fauteuil", detail:"Tissu à losanges noir et blanc, finition clous", prix:"", vendu:false, image:"images/creations/fauteuil-losanges.jpg", cadrage:"50% 60%" },
-  { titre:"Chaise velours vert", categorie:"chaise", detail:"Bois clair, assise et dossier en velours vert", prix:"", vendu:false, image:"images/creations/chaise-velours-vert.jpg", cadrage:"50% 85%" },
-  { titre:"Fauteuil cabriolet", categorie:"fauteuil", detail:"Assise en tissu noir et blanc à motifs", prix:"", vendu:false, image:"images/creations/fauteuil-cabriolet.jpg", cadrage:"50% 70%" },
-  { titre:"Fauteuil fleuri", categorie:"fauteuil", detail:"Bois clair, tissu à fleurs pastel", prix:"", vendu:false, image:"images/creations/fauteuil-fleuri.jpg", cadrage:"50% 40%" },
-  { titre:"Tabouret garni", categorie:"tabouret", detail:"Garniture traditionnelle en toile de jute, piquée à la main", prix:"", vendu:false, image:"images/creations/tabouret-garni.jpg", cadrage:"50% 50%" }
-];
-
-/* Photos du carrousel « La restauration » (dans l'ordre d'affichage) */
-const ATELIER = [
-  { image:"images/carrousel/01-arrivee.jpg", legende:"Un fauteuil à son arrivée à l'atelier" },
-  { image:"images/carrousel/02-carcasse.jpg", legende:"La carcasse mise à nu, premières sangles" },
-  { image:"images/carrousel/03-sanglage.jpg", legende:"Le sanglage croisé de l'assise" },
-  { image:"images/carrousel/04-crin.jpg", legende:"La garniture en crin végétal" },
-  { image:"images/carrousel/05-toile-epinglee.jpg", legende:"La toile épinglée avant la couture" },
-  { image:"images/carrousel/06-garniture-jute.jpg", legende:"Une assise garnie de toile de jute" },
-  { image:"images/carrousel/07-fils-de-piqure.jpg", legende:"Les fils de piqûre, prêts à être tirés" },
-  { image:"images/carrousel/08-arete-piquee.jpg", legende:"Une arête piquée à la main" }
-];
-/* ===== Fin des modifications ===== */
+/* Les coordonnées, créations et photos se modifient dans le fichier donnees.js */
 
 const DESSIN = {
   chaise:`<svg viewBox="0 0 100 120" fill="none" stroke="#8A7C66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 8v62M70 8v62M30 18h40M30 32h40M30 46h40M22 70h56l-3 8H25zM27 78l-4 38M73 78l4 38M25 100h50"/></svg>`,
@@ -394,7 +364,7 @@ function afficher(f){
   grille.innerHTML = liste.length ? liste.map((c, i) => `
     <article class="piece${c.vendu?' vendue':''}" style="--i:${i}">
       <div class="photo">${c.image ? `<img src="${c.image}" alt="${c.titre}${c.detail ? ', ' + c.detail.charAt(0).toLowerCase() + c.detail.slice(1) : ''}" loading="lazy"${c.cadrage ? ` style="object-position:${c.cadrage}"` : ''} onerror="secours(this,'${c.categorie}')">` : (DESSIN[c.categorie] || DESSIN.chaise)}</div>
-      <h3>${c.titre}</h3>
+      <h3><a class="lien-piece" href="creation.html?id=${c.id}">${c.titre}</a></h3>
       ${c.detail ? `<p class="detail">${c.detail}</p>` : ''}
       <p class="prix">${c.vendu ? 'Vendu' : (c.prix || 'Prix sur demande')}</p>
     </article>`).join('')
@@ -499,7 +469,7 @@ function animer(){
   // Les photos des créations s'inclinent en suivant la souris
   if (matchMedia('(hover: hover)').matches) {
     grille.addEventListener('pointermove', e => {
-      const p = e.target.closest('.photo'); if (!p) return;
+      const c = e.target.closest('.piece'), p = c && c.querySelector('.photo'); if (!p) return;
       const r = p.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       p.classList.add('suivi');
@@ -507,8 +477,8 @@ function animer(){
       p.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
     });
     grille.addEventListener('pointerout', e => {
-      const p = e.target.closest('.photo');
-      if (!p || p.contains(e.relatedTarget)) return;
+      const c = e.target.closest('.piece'), p = c && c.querySelector('.photo');
+      if (!p || c.contains(e.relatedTarget)) return;
       p.classList.remove('suivi');
       p.style.removeProperty('--rx'); p.style.removeProperty('--ry');
     });
