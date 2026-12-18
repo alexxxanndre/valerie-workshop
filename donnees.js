@@ -8,8 +8,7 @@
 const CONTACT = {
   email: "contact@votre-domaine.fr",
   telephone: "06 00 00 00 00",
-  instagram: "valeries.workshop",
-  lieu: "Visite sur rendez‑vous"
+  instagram: "valeries.workshop"
 };
 
 /* id : nom court de la page (lettres minuscules et tirets, sans accent), unique

@@ -385,7 +385,6 @@ const c = [];
 c.push(`<li><small>E‑mail</small><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>`);
 if (CONTACT.telephone) c.push(`<li><small>Téléphone</small><a href="tel:${CONTACT.telephone.replace(/\s/g,'')}">${CONTACT.telephone}</a></li>`);
 if (CONTACT.instagram) c.push(`<li><small>Instagram</small><a href="https://instagram.com/${CONTACT.instagram}" target="_blank" rel="noopener">@${CONTACT.instagram}<span class="lecteur"> (nouvel onglet)</span></a></li>`);
-if (CONTACT.lieu) c.push(`<li><small>Atelier</small>${CONTACT.lieu}</li>`);
 document.getElementById('coord').innerHTML = c.join('');
 document.getElementById('annee').textContent = new Date().getFullYear();
 
