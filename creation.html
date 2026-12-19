@@ -80,15 +80,16 @@ h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2rem,4.4vw,3rem
 
 /* Navigation entre les créations */
 .autres{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;max-width:980px;margin:4rem auto 0;padding-top:1.6rem;border-top:1.5px solid var(--trait)}
-/* Boutons « création précédente / suivante », même style que les autres boutons du site */
+/* Boutons « création précédente / suivante » : foncés, ils s'éclaircissent au survol */
 .autres a{display:inline-flex;align-items:center;gap:.8rem;max-width:48%;padding:.7rem 1.5rem .7rem 1.1rem;
   border:1.5px solid var(--encre);border-radius:999px;text-decoration:none;font-weight:600;text-align:left;
-  background:linear-gradient(var(--encre),var(--encre)) no-repeat left center/0% 100%;
+  background:var(--encre) linear-gradient(var(--fond),var(--fond)) no-repeat left center/0% 100%;color:var(--fond);
   transition:background-size .45s cubic-bezier(.2,.7,.2,1),color .35s ease}
-.autres a small{display:block;font-size:.8rem;font-weight:400;color:var(--doux);transition:color .35s ease}
+.autres a::after{content:none}
+.autres a small{display:block;font-size:.8rem;font-weight:400;color:#E8DCC6;transition:color .35s ease}
 .autres a svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s ease}
-.autres a:hover,.autres a:focus-visible{background-size:100% 100%;color:var(--fond)}
-.autres a:hover small,.autres a:focus-visible small{color:var(--fond)}
+.autres a:hover,.autres a:focus-visible{background-size:100% 100%;color:var(--encre)}
+.autres a:hover small,.autres a:focus-visible small{color:var(--doux)}
 .autres .precedente:hover svg,.autres .precedente:focus-visible svg{transform:translateX(-4px)}
 .autres .suivante{margin-left:auto;padding:.7rem 1.1rem .7rem 1.5rem;text-align:right;background-position:right center}
 .autres .suivante:hover svg,.autres .suivante:focus-visible svg{transform:translateX(4px)}
