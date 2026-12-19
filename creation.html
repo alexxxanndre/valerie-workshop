@@ -54,15 +54,21 @@ header{padding-top:5.5rem}
 section{position:relative;padding:3rem 0 4.5rem}
 .fiche{display:grid;grid-template-columns:1.1fr 1fr;gap:3.5rem;align-items:center;text-align:left;max-width:980px;margin-inline:auto}
 .cadre{margin:0}
-/* La photo se soulève, se redresse et suit la souris, comme sur la page d'accueil */
-.photo{border-radius:6px;overflow:hidden;background:#E6DAC4;box-shadow:0 26px 48px -22px rgba(43,39,33,.6);
-  transform:perspective(900px) translateY(var(--ty,0px)) rotate(var(--rz,-1.2deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
-  transition:transform .6s cubic-bezier(.34,1.56,.64,1),box-shadow .45s ease}
-.photo.suivi{transition:transform .15s ease-out,box-shadow .45s ease}
-.cadre:hover .photo{--ty:-8px;--rz:0deg;box-shadow:0 36px 60px -24px rgba(43,39,33,.65)}
-.cadre:active .photo{--sc:.98}
-.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.cadre:hover .photo img{transform:scale(1.05)}
+/* Effet « carte » en 3D : droite au repos, elle bascule nettement en suivant la souris,
+   avec un reflet de lumière et une ombre qui se déplacent */
+.cadre{perspective:700px}
+.photo{position:relative;border-radius:10px;overflow:hidden;background:#E6DAC4;
+  box-shadow:var(--sx,0px) var(--sy,26px) 48px -20px rgba(43,39,33,.6);
+  transform:translateY(var(--ty,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--sc,1));
+  transition:transform .7s cubic-bezier(.34,1.56,.64,1),box-shadow .5s ease}
+.photo.suivi{transition:transform .12s ease-out,box-shadow .12s ease-out}
+.cadre:hover .photo{--ty:-10px;--sc:1.03}
+.cadre:active .photo{--sc:1}
+.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+/* Reflet de lumière qui suit la souris */
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:overlay;transition:opacity .4s ease;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+.cadre:hover .photo::after{opacity:1}
 .categorie{font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}
 h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2rem,4.4vw,3rem);line-height:1.5;margin-top:.3rem}
 .trait{width:60px;height:1.5px;background:var(--trait);margin:1.1rem 0 1.3rem}
@@ -197,12 +203,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;op
       const r = photo.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       photo.classList.add('suivi');
-      photo.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
-      photo.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+      photo.style.setProperty('--ry', (x * 26).toFixed(2) + 'deg');
+      photo.style.setProperty('--rx', (-y * 26).toFixed(2) + 'deg');
+      photo.style.setProperty('--gx', ((x + .5) * 100).toFixed(1) + '%');
+      photo.style.setProperty('--gy', ((y + .5) * 100).toFixed(1) + '%');
+      photo.style.setProperty('--sx', (-x * 40).toFixed(1) + 'px');
+      photo.style.setProperty('--sy', (30 - y * 24).toFixed(1) + 'px');
     });
     photo.addEventListener('pointerleave', () => {
       photo.classList.remove('suivi');
-      photo.style.removeProperty('--rx'); photo.style.removeProperty('--ry');
+      ['--rx','--ry','--gx','--gy','--sx','--sy'].forEach(v => photo.style.removeProperty(v));
     });
   }
 })();
