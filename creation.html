@@ -67,7 +67,7 @@ section{position:relative;padding:3rem 0 4.5rem}
 .photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 /* Reflet de lumière qui suit la souris */
 .photo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:overlay;transition:opacity .4s ease;
-  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.55),rgba(255,255,255,0) 60%)}
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),rgba(255,255,255,0) 60%)}
 .cadre:hover .photo::after{opacity:1}
 .categorie{font-size:.85rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--doux)}
 h1{font-family:var(--manuscrite);font-weight:400;font-size:clamp(2rem,4.4vw,3rem);line-height:1.5;margin-top:.3rem}
