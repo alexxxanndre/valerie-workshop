@@ -50,6 +50,24 @@ nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;
   clip-path:inset(0 100% 0 0);transition:clip-path .45s ease}
 nav a:hover::after,nav a:focus-visible::after{clip-path:inset(0 0 0 0)}
 
+/* Bandeau de navigation qui apparaît quand on descend dans la page */
+.barre{position:fixed;top:0;left:0;right:0;z-index:15;background:rgba(217,201,172,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border-bottom:1.5px solid var(--trait);box-shadow:0 10px 24px -18px rgba(43,39,33,.55);
+  transform:translateY(-105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility 0s .45s}
+.barre.visible{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.barre .wrap{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;padding:.55rem 0}
+.barre-logo{font-family:var(--manuscrite);font-size:1.25rem;line-height:1.7;text-decoration:none;white-space:nowrap}
+.barre nav{margin:0;animation:none;gap:.3rem 1.8rem}
+.barre nav a{font-size:1rem}
+.barre nav a[aria-current="true"]::after{clip-path:inset(0 0 0 0)}
+section[id]{scroll-margin-top:4.5rem}
+@media (max-width:640px){
+  .barre-logo{display:none}
+  .barre .wrap{justify-content:center}
+  .barre nav{gap:.3rem 1.2rem}
+  .barre nav a{font-size:.93rem}
+}
+
 /* Accueil */
 /* Photo plein écran avec voile transparent, texte d'intro par-dessus */
 .accueil{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:18rem 0 6rem;overflow:hidden}
@@ -230,6 +248,18 @@ nav{animation:monter .8s 1.3s both}
 </svg>
 
 <a class="evitement" href="#contenu">Aller au contenu</a>
+
+<div class="barre" id="barre">
+  <div class="wrap">
+    <a class="barre-logo" href="#contenu" aria-label="l'Atelier de Valérie, retour en haut">l'Atelier de Valérie</a>
+    <nav aria-label="Menu (bandeau)">
+      <a href="#creations">Créations</a>
+      <a href="#restauration">Restauration</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
 
 <header>
   <div class="wrap">
@@ -500,6 +530,24 @@ function animer(){
   bouger();
 }
 animer();
+
+/* ===== Bandeau de navigation : visible dès que l'en-tête est sorti de l'écran ===== */
+(function(){
+  const barre = document.getElementById('barre'), entete = document.querySelector('header nav');
+  const liens = [...barre.querySelectorAll('nav a')];
+  const montrer = oui => barre.classList.toggle('visible', oui);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => montrer(!e.isIntersecting && e.boundingClientRect.top < 0)).observe(entete);
+    // Le lien de la section affichée reste souligné
+    const suivi = new IntersectionObserver(entrees => entrees.forEach(e => {
+      if (!e.isIntersecting) return;
+      liens.forEach(a => a.getAttribute('href') === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    liens.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec) suivi.observe(sec); });
+  } else {
+    addEventListener('scroll', () => montrer(scrollY > 400), { passive: true });
+  }
+})();
 </script>
 </body>
 </html>
